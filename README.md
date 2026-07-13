@@ -1,20 +1,25 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# COKIFIMI Declaracion Jurada
 
-# Run and deploy your AI Studio app
+Este proyecto ahora esta preparado como una aplicacion React que puede compilarse dentro de un plugin de WordPress.
 
-This contains everything you need to run your app locally.
+## Desarrollo local
 
-View your app in AI Studio: https://ai.studio/apps/04dc2f3f-690b-4fbf-ab16-7dd6d6f5cd76
+1. Instala dependencias con `npm install`
+2. Ejecuta `npm run dev`
+3. Abre la app en `http://localhost:3000`
 
-## Run Locally
+## Plugin de WordPress
 
-**Prerequisites:**  Node.js
+El build de produccion se genera dentro de `wordpress-plugin/build/`.
 
+1. Compila con `npm run build`
+2. Copia la carpeta `wordpress-plugin/` dentro de `wp-content/plugins/` de tu sitio
+3. Activa el plugin en WordPress
+4. Usa el shortcode `[cokifimi_declaracion_jurada]`
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Tambien tenes disponible el shortcode alternativo `[cokifimi_formulario]`.
+
+## Notas
+
+- El formulario sigue usando `localStorage` para guardar el borrador en el navegador.
+- Si el build no existe todavia, el plugin muestra una advertencia en el admin en lugar de romperse.

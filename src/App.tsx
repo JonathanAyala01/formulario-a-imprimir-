@@ -1,15 +1,7 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { 
-  Plus, 
-  FileText, 
-  Settings, 
-  ChevronRight, 
-  Award,
-  Sparkles,
-  RotateCcw
-} from 'lucide-react';
-import { DeclarationData, INITIAL_DECLARATION, MOCK_RONNY_MISHEL } from './types';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { Award, RotateCcw } from 'lucide-react';
+import { DeclarationData, INITIAL_DECLARATION } from './types';
 import CoKiFiMiLogo from './components/CoKiFiMiLogo';
 import FormWizard from './components/FormWizard';
 import DeclarationPreview from './components/DeclarationPreview';
@@ -19,23 +11,29 @@ export default function App() {
   const [currentDeclaration, setCurrentDeclaration] = useState<DeclarationData>(INITIAL_DECLARATION);
   const [resetKey, setResetKey] = useState(0);
 
-  // Load current declaration draft from localStorage on mount
+  useEffect(() => {
+    document.body.classList.add('cokifimi-dj-active');
+
+    return () => {
+      document.body.classList.remove('cokifimi-dj-active');
+    };
+  }, []);
+
   useEffect(() => {
     const stored = localStorage.getItem('cokifimi_current_draft');
+
     if (stored) {
       try {
         setCurrentDeclaration(JSON.parse(stored));
-      } catch (e) {
-        console.error('Error loading draft from storage', e);
-        setCurrentDeclaration({ ...INITIAL_DECLARATION, id: 'dec_' + Date.now() });
+        return;
+      } catch (error) {
+        console.error('Error loading draft from storage', error);
       }
-    } else {
-      // Default to empty form fields so they can start fresh
-      setCurrentDeclaration({ ...INITIAL_DECLARATION, id: 'dec_' + Date.now() });
     }
+
+    setCurrentDeclaration({ ...INITIAL_DECLARATION, id: `dec_${Date.now()}` });
   }, []);
 
-  // Actions
   const handleSaveFromWizard = (savedData: DeclarationData) => {
     setCurrentDeclaration(savedData);
     localStorage.setItem('cokifimi_current_draft', JSON.stringify(savedData));
@@ -43,33 +41,36 @@ export default function App() {
   };
 
   const handleReset = () => {
-    if (window.confirm('¿Está seguro de que desea limpiar todos los campos del formulario? Esta acción borrará los datos cargados actualmente.')) {
+    if (
+      window.confirm(
+        'Esta seguro de que desea limpiar todos los campos del formulario? Esta accion borrara los datos cargados actualmente.',
+      )
+    ) {
       const resetData = {
         ...INITIAL_DECLARATION,
-        id: 'dec_' + Date.now(),
+        id: `dec_${Date.now()}`,
         createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString()
+        updatedAt: new Date().toISOString(),
       };
+
       setCurrentDeclaration(resetData);
       localStorage.setItem('cokifimi_current_draft', JSON.stringify(resetData));
-      setResetKey(prev => prev + 1);
+      setResetKey((previous) => previous + 1);
       setScreen('form');
     }
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 font-sans flex flex-col justify-between print:bg-white print:min-h-0">
-      
-      {/* Navigation bar (HIDDEN IN PRINT) */}
+    <div className="cokifimi-app min-h-screen bg-slate-50 text-slate-800 font-sans flex flex-col justify-between print:bg-white print:min-h-0">
       <nav className="bg-white border-b border-gray-200/80 sticky top-0 z-50 shadow-sm px-4 py-3.5 md:px-8 print:hidden">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3 cursor-pointer" onClick={() => setScreen('form')}>
             <CoKiFiMiLogo size={50} />
             <div className="hidden sm:block text-left">
               <h1 className="font-sans font-extrabold text-[#0F5A3E] text-xs uppercase tracking-wide leading-tight">
-                Colegio de Kinesiólogos y Fisioterapeutas
+                Colegio de Kinesiologos y Fisioterapeutas
               </h1>
-              <p className="text-[10px] text-gray-500 font-mono">DECLARACIÓN JURADA DIGITAL DE MATRÍCULA</p>
+              <p className="text-[10px] text-gray-500 font-mono">DECLARACION JURADA DIGITAL DE MATRICULA</p>
             </div>
           </div>
 
@@ -82,6 +83,7 @@ export default function App() {
                 Modificar Datos
               </button>
             )}
+
             <button
               onClick={handleReset}
               className="bg-white hover:bg-red-50 text-red-600 border border-red-200 text-xs font-bold px-4 py-2 rounded-xl transition-all flex items-center gap-1.5 shadow-sm"
@@ -94,7 +96,6 @@ export default function App() {
         </div>
       </nav>
 
-      {/* Main app body */}
       <main className="flex-grow max-w-7xl w-full mx-auto px-4 py-8 md:px-8 print:p-0 print:m-0 print:max-w-none">
         <AnimatePresence mode="wait">
           {screen === 'form' && (
@@ -105,11 +106,7 @@ export default function App() {
               exit={{ opacity: 0, y: -15 }}
               transition={{ duration: 0.25, ease: 'easeInOut' }}
             >
-              <FormWizard
-                initialData={currentDeclaration}
-                onSave={handleSaveFromWizard}
-                onCancel={handleReset}
-              />
+              <FormWizard initialData={currentDeclaration} onSave={handleSaveFromWizard} onCancel={handleReset} />
             </motion.div>
           )}
 
@@ -131,13 +128,12 @@ export default function App() {
         </AnimatePresence>
       </main>
 
-      {/* Footer (HIDDEN IN PRINT) */}
       <footer className="bg-white border-t border-gray-200/80 py-6 px-4 text-center text-xs text-gray-500 font-mono print:hidden mt-12">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-          <p>© {new Date().getFullYear()} Colegio de Kinesiólogos y Fisioterapeutas de Misiones. Todos los derechos reservados.</p>
+          <p>(c) {new Date().getFullYear()} Colegio de Kinesiologos y Fisioterapeutas de Misiones. Todos los derechos reservados.</p>
           <div className="flex items-center gap-1 text-[#0F5A3E] font-bold font-sans">
             <Award className="w-4 h-4" />
-            <span>Sistema Oficial de Declaración Jurada Provincial</span>
+            <span>Sistema Oficial de Declaracion Jurada Provincial</span>
           </div>
         </div>
       </footer>

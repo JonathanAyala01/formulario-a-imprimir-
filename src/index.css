@@ -3,20 +3,33 @@
 @layer utilities {
   /* Print media styles */
   @media print {
-    body, html {
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    html body.cokifimi-dj-active {
       background: white !important;
       color: black !important;
       margin: 0 !important;
       padding: 0 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
     }
     
     /* Hide all web components when printing */
-    nav, header, footer, button, .print\:hidden, #dashboard-container, #form-wizard {
+    body.cokifimi-dj-active .cokifimi-app nav,
+    body.cokifimi-dj-active .cokifimi-app header,
+    body.cokifimi-dj-active .cokifimi-app footer,
+    body.cokifimi-dj-active .cokifimi-app button,
+    body.cokifimi-dj-active .cokifimi-app .print\:hidden,
+    body.cokifimi-dj-active .cokifimi-app #dashboard-container,
+    body.cokifimi-dj-active .cokifimi-app #form-wizard {
       display: none !important;
     }
     
     /* Override preview wrapper styling to cover the print page */
-    #declaration-preview-container {
+    body.cokifimi-dj-active .cokifimi-app #declaration-preview-container {
       max-width: none !important;
       width: 100% !important;
       margin: 0 !important;
@@ -25,39 +38,43 @@
       box-shadow: none !important;
     }
     
-    #print-sheet-wrapper {
+    body.cokifimi-dj-active .cokifimi-app #print-sheet-wrapper {
       margin: 0 !important;
       padding: 0 !important;
       width: 100% !important;
     }
     
-    #print-page-1 {
+    body.cokifimi-dj-active .cokifimi-app #print-page-1 {
       page-break-after: always !important;
       break-after: page !important;
       display: flex !important;
       flex-direction: column !important;
       justify-content: space-between !important;
+      align-items: stretch !important;
       min-height: 297mm !important; /* Standard A4 Height */
       height: 297mm !important;
       width: 210mm !important; /* Standard A4 Width */
-      padding: 15mm !important;
+      padding: 6mm 10mm 10mm 10mm !important;
       margin: 0 auto !important;
+      overflow: hidden !important;
       box-shadow: none !important;
       border: none !important;
       border-radius: 0 !important;
     }
     
-    #print-page-2 {
+    body.cokifimi-dj-active .cokifimi-app #print-page-2 {
       page-break-before: always !important;
       break-before: page !important;
       display: flex !important;
       flex-direction: column !important;
       justify-content: space-between !important;
+      align-items: stretch !important;
       min-height: 297mm !important; /* Standard A4 Height */
       height: 297mm !important;
       width: 210mm !important; /* Standard A4 Width */
-      padding: 15mm !important;
+      padding: 6mm 10mm 10mm 10mm !important;
       margin: 0 auto !important;
+      overflow: hidden !important;
       box-shadow: none !important;
       border: none !important;
       border-radius: 0 !important;
@@ -72,6 +89,29 @@
 
 .animate-fadeIn {
   animation: fadeIn 0.3s ease-out forwards;
+}
+
+.cokifimi-app #declaration-preview-container #print-page-1 > div:first-child,
+.cokifimi-app #declaration-preview-container #print-page-2 > div:first-child {
+  align-items: center;
+}
+
+.cokifimi-app #declaration-preview-container #print-page-1 > div:first-child img,
+.cokifimi-app #declaration-preview-container #print-page-2 > div:first-child img {
+  width: 124px !important;
+  height: 124px !important;
+}
+
+.cokifimi-app #declaration-preview-container #print-page-1 > div:first-child > div,
+.cokifimi-app #declaration-preview-container #print-page-2 > div:first-child > div {
+  font-size: 13px !important;
+  line-height: 1.15 !important;
+}
+
+.cokifimi-app #declaration-preview-container #print-page-1 > div:first-child > div > div,
+.cokifimi-app #declaration-preview-container #print-page-2 > div:first-child > div > div {
+  font-size: 13px !important;
+  line-height: 1.15 !important;
 }
 
 /* Custom scrollbar hider */
